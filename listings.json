@@ -11,7 +11,10 @@
       "score": 90,
       "note": "Предварительная оценка. Цена 200 € в поисковом индексе двухнедельной давности, прямое открытие объявления не удалось. Наличие и цена сейчас не подтверждены. Продавец заявлял гарантию 6 месяцев, испанскую клавиатуру. Уточнить батарею, экран и зарядку. Фото пока не подключено.",
       "url": "https://www.skelbiu.lt/skelbimai/hp-elitebook-830-g8-i5-1145g7-16-gb-512-gb-13-3-88342166.html",
-      "checkedAt": "2026-12-07 — проверен индекс, не наличие"
+      "checkedAt": "2026-12-07 — проверен индекс, не наличие",
+      "modelImage": "https://www.notebookcheck.it/uploads/tx_nbc2/2021-08-24_10_02_53-HP_EliteBook_830_G8_13_3__FHD_IPS_i7-1165G7_16GB_512GB_SSD_Win10_Pro_3C7Y7EA____.jpg",
+      "modelImageSource": "https://www.notebookcheck.it/HP-EliteBook-830-G8-i7-1165G7.559809.0.html",
+      "modelImageCredit": "Notebookcheck"
     },
     {
       "id": "87689516",
@@ -23,7 +26,10 @@
       "score": 89,
       "note": "Предварительная оценка. В индексе поиска от 6–7 декабря указан вариант за 220 €, но более старая версия того же объявления показывает 290 € с SSD 512 ГБ. Прямое открытие не удалось; наличие, цена и SSD не подтверждены. Продавец заявлял IPS и около 4 часов от батареи. Цель торга 200 €.",
       "url": "https://www.skelbiu.lt/skelbimai/l14-gen2-amd-5650u-t14-20ram-87689516.html",
-      "checkedAt": "2026-12-07 — проверен индекс, не наличие"
+      "checkedAt": "2026-12-07 — проверен индекс, не наличие",
+      "modelImage": "https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8NzMzNTN8aW1hZ2UvcG5nfGhjMi9oOGMvMTE2MjQ3MDcyMjc2NzgucG5nfDZiZDE1NGMwNjExNTQxMjhiMWI0ZTY3OWZlYjI0OWRmZWJiN2FmMjY0MGUwYTg5ZDI2ZTFhZTIyMTE2Y2U3ZWU/bWFzdGVyfH.png",
+      "modelImageSource": "https://www.lenovo.com/ie/en/p/laptops/thinkpad/thinkpadl/l14-amd-g2/20x5007huk",
+      "modelImageCredit": "Lenovo"
     }
   ]
 }
