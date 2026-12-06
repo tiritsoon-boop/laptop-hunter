@@ -2,6 +2,7 @@
 Only the public catalog is fetched; the token and recipient remain server secrets.
 """
 import json
+import html
 import os
 import re
 import sys
@@ -57,10 +58,23 @@ def save_state(data):
 def make_message(item, old):
     p = item["price"]
     title = "📉 Цена снизилась" if old is not None else "🏆 Топ-находка" if item["score"] >= 90 else "🔎 Новое предложение"
-    specs = " · ".join(str(item[k]) for k in ("cpu", "ram", "ssd") if item.get(k))
+    esc = lambda value: html.escape(str(value), quote=False)
+    specs = " · ".join(str(item[k]) for k in ("cpu", "gpu", "ram", "ssd") if item.get(k))
     change = f"Было: {old:g} € → стало: {p:g} €" if old is not None else f"Цена: {p:g} €"
-    note = str(item.get("note", ""))[:1800]
-    return f"{title}\n\n{str(item.get('name', 'Ноутбук'))[:180]}\n{change}\n{specs[:300]}\nОценка: {item['score']:g}/100 (предварительная)\n\n{note}\n\nПроверьте наличие и состояние перед покупкой."
+    note = str(item.get("note", ""))[:430]
+    parts = [f"<b>{title}</b>", "", f"<b>{esc(str(item.get('name', 'Ноутбук'))[:120])}</b>",
+             f"<b>{esc(change)}</b> · {item['score']:g}/100",
+             esc(specs[:200])]
+    target = item.get("targetPrice")
+    if type(target) in (int, float) and 0 < target <= 250:
+        parts.append(f"Цель торга: <b>{target:g} €</b>")
+    if note:
+        parts.extend(["", "<b>Вердикт ИИ</b>", esc(note)])
+    parts.extend(["", "Оценка предварительная. Проверьте наличие и состояние."])
+    return "\n".join(parts)
+
+def make_keyboard(item):
+    return {"inline_keyboard":[[{"text":"Открыть в Laptop Hunter","web_app":{"url":SITE+"#item="+urllib.parse.quote(item["id"],safe="")}}],[{"text":"Оригинал объявления","url":item["url"]}]]}
 
 def api(token, method, data):
     # Avoid logging exception URLs, because the bot token is in the request path.
@@ -75,11 +89,16 @@ def api(token, method, data):
         raise RuntimeError("Telegram request failed: check adult owner credentials and bot configuration") from None
 
 def main():
+    if "--preview" in sys.argv:
+        listings = get_catalog()
+        selected = [x for x in listings if eligible(x)]
+        print(f"Catalog: {len(listings)} entries, {len(selected)} eligible for notification. No messages sent.")
+        return 0
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     recipient = os.environ.get("TELEGRAM_ADULT_CHAT_ID", "")
     if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token) or not re.fullmatch(r"[1-9][0-9]*", recipient):
         print("Adult bot owner configuration is missing; nothing sent.")
-        return 0
+        return 1
     chat_id = int(recipient)
     if "--welcome" in sys.argv:
         api(token, "setChatMenuButton", {"chat_id":chat_id,"menu_button":{"type":"web_app","text":"Laptop Hunter","web_app":{"url":SITE}}})
@@ -95,16 +114,16 @@ def main():
         if old is not None and x["price"] >= old:
             continue
         text = make_message(x, old)
-        keyboard = {"inline_keyboard":[[{"text":"Открыть в Mini App","web_app":{"url":SITE+"#item="+urllib.parse.quote(x["id"],safe="")}}],[{"text":"Объявление","url":x["url"]}]]}
+        keyboard = make_keyboard(x)
         # Only send an image when explicitly marked as approved for reuse.
         image = x.get("image")
         if x.get("imageApproved") is True and isinstance(image,str) and image.startswith("https://") and len(text)<=1000:
             try:
-                api(token,"sendPhoto",{"chat_id":chat_id,"photo":image,"caption":text,"reply_markup":keyboard})
+                api(token,"sendPhoto",{"chat_id":chat_id,"photo":image,"caption":text,"reply_markup":keyboard,"parse_mode":"HTML"})
             except RuntimeError:
-                api(token,"sendMessage",{"chat_id":chat_id,"text":text,"reply_markup":keyboard})
+                api(token,"sendMessage",{"chat_id":chat_id,"text":text,"reply_markup":keyboard,"parse_mode":"HTML"})
         else:
-            api(token,"sendMessage",{"chat_id":chat_id,"text":text,"reply_markup":keyboard})
+            api(token,"sendMessage",{"chat_id":chat_id,"text":text,"reply_markup":keyboard,"parse_mode":"HTML"})
         sent[x["id"]] = x["price"]
         save_state(sent)
     return 0
