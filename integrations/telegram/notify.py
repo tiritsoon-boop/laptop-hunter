@@ -1,0 +1,118 @@
+"""Optional notifier for the adult bot owner. Run from an adult-controlled repo.
+Only the public catalog is fetched; the token and recipient remain server secrets.
+"""
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+SITE = "https://tiritsoon-boop.github.io/laptop-hunter/"
+CATALOG = SITE + "listings.json"
+STATE = Path("notification-state.json")
+
+def get_catalog():
+    req = urllib.request.Request(CATALOG, headers={"User-Agent": "LaptopHunterNotifier/1.0", "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=20) as res:
+        data = json.loads(res.read(2_000_000))
+    if not isinstance(data.get("listings"), list):
+        raise ValueError("Invalid catalog")
+    return data["listings"]
+
+def listing_url(value):
+    try:
+        u = urllib.parse.urlsplit(value)
+        return u.scheme == "https" and u.hostname in {"skelbiu.lt", "www.skelbiu.lt", "m.skelbiu.lt"}
+    except (TypeError, ValueError):
+        return False
+
+def eligible(item):
+    if not isinstance(item, dict):
+        return False
+    if not isinstance(item.get("id"), str) or not item["id"].isdigit():
+        return False
+    p, score = item.get("price"), item.get("score")
+    if type(p) not in (int, float) or not 0 < p <= 250 or type(score) not in (int, float) or not 80 <= score <= 100:
+        return False
+    if not item.get("checkedAt") or not listing_url(item.get("url")):
+        return False
+    text = " ".join(str(item.get(k, "")) for k in ("name", "note", "checkedAt", "status"))
+    return not re.search(r"не наличие|не подтверж|не удалось|непровер|устарев|уточнить наличие|уточнить цену", text, re.I)
+
+def load_state():
+    if not STATE.exists():
+        return {}
+    data = json.loads(STATE.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Invalid state")
+    return data
+
+def save_state(data):
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(STATE)
+
+def make_message(item, old):
+    p = item["price"]
+    title = "📉 Цена снизилась" if old is not None else "🏆 Топ-находка" if item["score"] >= 90 else "🔎 Новое предложение"
+    specs = " · ".join(str(item[k]) for k in ("cpu", "ram", "ssd") if item.get(k))
+    change = f"Было: {old:g} € → стало: {p:g} €" if old is not None else f"Цена: {p:g} €"
+    note = str(item.get("note", ""))[:1800]
+    return f"{title}\n\n{str(item.get('name', 'Ноутбук'))[:180]}\n{change}\n{specs[:300]}\nОценка: {item['score']:g}/100 (предварительная)\n\n{note}\n\nПроверьте наличие и состояние перед покупкой."
+
+def api(token, method, data):
+    # Avoid logging exception URLs, because the bot token is in the request path.
+    request = urllib.request.Request("https://api.telegram.org/bot" + token + "/" + method,
+        data=json.dumps(data, ensure_ascii=False).encode(), headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as res:
+            response = json.loads(res.read())
+        if response.get("ok") is not True:
+            raise RuntimeError("Telegram rejected the request")
+    except Exception:
+        raise RuntimeError("Telegram request failed: check adult owner credentials and bot configuration") from None
+
+def main():
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    recipient = os.environ.get("TELEGRAM_ADULT_CHAT_ID", "")
+    if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token) or not re.fullmatch(r"[1-9][0-9]*", recipient):
+        print("Adult bot owner configuration is missing; nothing sent.")
+        return 0
+    chat_id = int(recipient)
+    if "--welcome" in sys.argv:
+        api(token, "setChatMenuButton", {"chat_id":chat_id,"menu_button":{"type":"web_app","text":"Laptop Hunter","web_app":{"url":SITE}}})
+        api(token, "sendMessage", {"chat_id":chat_id,"text":"✅ Laptop Hunter подключён. Здесь будут новые проверенные предложения.","reply_markup":{"inline_keyboard":[[{"text":"Открыть каталог","web_app":{"url":SITE}}]]}})
+        return 0
+    sent = load_state()
+    for x in get_catalog():
+        if not eligible(x):
+            continue
+        old = sent.get(x["id"])
+        if type(old) not in (float, int):
+            old = None
+        if old is not None and x["price"] >= old:
+            continue
+        text = make_message(x, old)
+        keyboard = {"inline_keyboard":[[{"text":"Открыть в Mini App","web_app":{"url":SITE+"#item="+urllib.parse.quote(x["id"],safe="")}}],[{"text":"Объявление","url":x["url"]}]]}
+        # Only send an image when explicitly marked as approved for reuse.
+        image = x.get("image")
+        if x.get("imageApproved") is True and isinstance(image,str) and image.startswith("https://") and len(text)<=1000:
+            try:
+                api(token,"sendPhoto",{"chat_id":chat_id,"photo":image,"caption":text,"reply_markup":keyboard})
+            except RuntimeError:
+                api(token,"sendMessage",{"chat_id":chat_id,"text":text,"reply_markup":keyboard})
+        else:
+            api(token,"sendMessage",{"chat_id":chat_id,"text":text,"reply_markup":keyboard})
+        sent[x["id"]] = x["price"]
+        save_state(sent)
+    return 0
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        # Do not log request URLs or secrets.
+        print("Notification run failed (" + type(exc).__name__ + ").")
+        sys.exit(1)
