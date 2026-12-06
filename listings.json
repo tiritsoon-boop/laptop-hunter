@@ -59,7 +59,7 @@
         "Уточнить код матрицы, раскладку, гарантию и дефекты",
         "Запустить Minecraft с Sodium: проверить FPS, стабильность и шум"
       ],
-      "minecraft": "Подходит для Minecraft без шейдеров при двухканальной RAM. Конкретный FPS не измерен; 500+ не гарантируются.",
+      "minecraft": "Сопоставимого измеренного FPS для i5-1145G7 + Iris Xe 80 EU в Minecraft Java 1.21 с Sodium пока не найдено. Результаты Bedrock и калькуляторов FPS не подходят. Двухканальная DDR4 важна для графики.",
       "compatibility": "DDR4 SO-DIMM подходит по типу; частота и занятость слотов требуют проверки. SSD — только если совместимый M.2 NVMe.",
       "sources": [
         {
@@ -78,7 +78,31 @@
           "title": "Конфигурация и спецификации HP",
           "url": "https://www.newegg.com/hp-13-3-intel-core-i5-1145g7-intel-iris-xe-graphics-16gb-memory-256gb-ssd/p/2WC-0001-02KM0"
         }
-      ]
+      ],
+      "minecraftTests": [],
+      "editing": {
+        "summary": "Подходит для базового монтажа 1080p; Quick Sync — преимущество при поддерживаемых кодеках.",
+        "hd": "Обрезка, склейка, титры и лёгкая коррекция 1080p — разумный сценарий. Сложные эффекты могут тормозить.",
+        "uhd": "Для 4K желательно использовать прокси; тяжёлый цветокор и шумоподавление не приоритет этой модели.",
+        "codecs": "Intel Quick Sync: аппаратное H.264/HEVC кодирование и декодирование поддерживаемых профилей; AV1 декодирование, не кодирование. Поддержка зависит от редактора и драйвера.",
+        "export": "Замер времени экспорта этой конфигурации не найден.",
+        "ram": "16 ГБ по индексу — разумная отправная точка для HD; для тяжёлого монтажа полезны 32 ГБ.",
+        "tests": [],
+        "sources": [
+          {
+            "title": "Intel — i5-1145G7 и Quick Sync",
+            "url": "https://www.intel.com/content/www/us/en/products/sku/208660/intel-core-i51145g7-processor-8m-cache-up-to-4-40-ghz-with-ipu/specifications.html"
+          },
+          {
+            "title": "Intel — поддержка медиакодеков",
+            "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/encode-and-decode-capabilities-for-7th-generation-intel-core-processors-and-newer.html"
+          },
+          {
+            "title": "Adobe — аппаратное декодирование",
+            "url": "https://helpx.adobe.com/ru/premiere/desktop/get-started/technical-requirements/supported-codecs-and-drivers-for-hardware-accelerated-decoding.html"
+          }
+        ]
+      }
     },
     {
       "id": "87689516",
@@ -139,7 +163,7 @@
         "Уточнить код матрицы, износ аккумулятора и зарядку",
         "Проверить шум, температуры и FPS в Minecraft"
       ],
-      "minecraft": "Vega 7 подходит для Minecraft с Sodium без шейдеров; память и лимиты питания влияют на FPS. Реальных измерений экземпляра нет.",
+      "minecraft": "Найден тест с тем же Ryzen 5 PRO 5650U и Vega 7 на другом ноутбуке, но проверенного числа FPS для Sword PvP без шейдеров пока нет.",
       "compatibility": "Имеющаяся DDR4 SO-DIMM подходит по типу. При 20 ГБ оба слота могут быть заняты. SSD должен быть M.2 NVMe совместимой длины.",
       "sources": [
         {
@@ -154,7 +178,35 @@
           "title": "Notebookcheck — тест L14 Gen 2 AMD",
           "url": "https://www.notebookcheck.net/Lenovo-ThinkPad-L14-Gen-2-AMD-laptop-review-Upgradeability-meets-AMD-Ryzen-5000.552960.0.html"
         }
-      ]
+      ],
+      "minecraftTests": [
+        {
+          "title": "Minecraft Sodium + shaders — HP EliteBook 845 G8/G7",
+          "url": "https://www.youtube.com/watch?v=vor3umf2-g0",
+          "hardware": "Ryzen 5 PRO 5650U, Vega 7, 16 ГБ; другой ноутбук",
+          "settings": "Sodium + шейдеры; версия, разрешение и дальность не подтверждены",
+          "notes": "Найден видеотест, но числовые FPS не удалось проверить; не использовать как замер Sword PvP."
+        }
+      ],
+      "editing": {
+        "summary": "6 ядер/12 потоков полезны для многозадачности и CPU-экспорта; Vega 7 ограничивает тяжёлые GPU-эффекты.",
+        "hd": "Базовый монтаж 1080p, титры, лёгкие эффекты — разумный сценарий; плавность зависит от кодека.",
+        "uhd": "4K — лучше через прокси; сложные эффекты и шумоподавление могут быть медленными.",
+        "codecs": "H.264/HEVC аппаратное ускорение зависит от профиля, редактора и драйверов. Поддержку AV1 и точные возможности кодирования не подтверждали в документации конкретного устройства.",
+        "export": "Время экспорта не измерено; 6-ядерный CPU потенциально полезен при программном кодировании.",
+        "ram": "20 ГБ заявлено, но конфигурация каналов не установлена. Для тяжёлых проектов можно рассмотреть 32 ГБ.",
+        "tests": [],
+        "sources": [
+          {
+            "title": "Notebookcheck — CPU и измерения Ryzen 5 PRO 5650U",
+            "url": "https://www.notebookcheck.net/AMD-Ryzen-5-PRO-5650U-Processor-Benchmarks-and-Specs.527811.0.html"
+          },
+          {
+            "title": "Adobe — системные требования Premiere",
+            "url": "https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/adobe-premiere-pro-technical-requirements.html"
+          }
+        ]
+      }
     }
   ]
 }
