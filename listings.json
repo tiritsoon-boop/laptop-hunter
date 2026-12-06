@@ -3,33 +3,158 @@
   "listings": [
     {
       "id": "88342166",
-      "name": "HP EliteBook 830 G8 · уточнить наличие",
+      "name": "HP EliteBook 830 G8",
       "price": 200,
       "cpu": "Core i5-1145G7",
       "ram": "16 ГБ",
       "ssd": "512 ГБ",
-      "score": 90,
-      "note": "Предварительная оценка. Цена 200 € в поисковом индексе двухнедельной давности, прямое открытие объявления не удалось. Наличие и цена сейчас не подтверждены. Продавец заявлял гарантию 6 месяцев, испанскую клавиатуру. Уточнить батарею, экран и зарядку. Фото пока не подключено.",
+      "score": 82,
+      "note": "Кандидат за 200 € из старого индекса. Компактный бизнес-ноутбук с хорошим апгрейдом, но состояние и актуальность не подтверждены. Оценка относится к потенциалу конфигурации, не к проверенному экземпляру.",
       "url": "https://www.skelbiu.lt/skelbimai/hp-elitebook-830-g8-i5-1145g7-16-gb-512-gb-13-3-88342166.html",
       "checkedAt": "2026-12-07 — проверен индекс, не наличие",
-      "modelImage": "https://www.notebookcheck.it/uploads/tx_nbc2/2021-08-24_10_02_53-HP_EliteBook_830_G8_13_3__FHD_IPS_i7-1165G7_16GB_512GB_SSD_Win10_Pro_3C7Y7EA____.jpg",
-      "modelImageSource": "https://www.notebookcheck.it/HP-EliteBook-830-G8-i7-1165G7.559809.0.html",
-      "modelImageCredit": "Notebookcheck"
+      "photoStatus": "Нет доступного разрешённого фото лота Skelbiu",
+      "status": "Наличие не подтверждено",
+      "confidence": "Низкая: доступен только поисковый индекс",
+      "charger": "Наличие зарядки не подтверждено",
+      "screen": "13,3″ FHD IPS (вариант матрицы не установлен)",
+      "battery": "53 Вт·ч с завода; износ неизвестен",
+      "gpu": "Intel Iris Xe 80 EU (зависит от двухканальной RAM)",
+      "ramType": "DDR4-3200 SO-DIMM",
+      "targetPrice": 200,
+      "metrics": {
+        "Скорость": 80,
+        "Minecraft": 75,
+        "Корпус": 88,
+        "Апгрейд": 90
+      },
+      "modelSpecs": {
+        "Поколение": "2021 · Tiger Lake",
+        "CPU": "4 ядра / 8 потоков, до 4,4 ГГц",
+        "Кэш L3": "8 МБ",
+        "Графика": "Iris Xe 80 EU; одноканальный режим снижает производительность",
+        "ОЗУ": "2 слота SO-DIMM; до 64 ГБ DDR4-3200",
+        "SSD": "M.2 NVMe",
+        "Экран": "13,3″ 1920×1080; встречаются IPS 250/400 нит и Sure View",
+        "Цветопередача": "Зависит от матрицы; 45% NTSC у базовой версии",
+        "Батарея": "53 Вт·ч номинально",
+        "Порты": "USB-A, USB-C/Thunderbolt 4, HDMI",
+        "Корпус": "Компактный бизнес-класс; алюминиевый корпус",
+        "Охлаждение": "Активное; в обзорах встречается заметный шум вентилятора"
+      },
+      "pros": [
+        "16 ГБ и 512 ГБ заявлены в индексе",
+        "Два сменных слота DDR4: потенциально совместим с имеющейся планкой",
+        "Компактный качественный корпус",
+        "По предыдущим сведениям продавец заявлял гарантию 6 месяцев"
+      ],
+      "cons": [
+        "Цена и наличие не подтверждены",
+        "Неизвестны состояние батареи, матрица и конфигурация RAM",
+        "Испанская раскладка по прежним сведениям",
+        "Вентилятор может быть слышен; Sure View не всегда комфортен"
+      ],
+      "checks": [
+        "Попросить фото BIOS/CPU-Z и вкладок Memory/SPD",
+        "Проверить отчёт batteryreport и наличие зарядки",
+        "Уточнить код матрицы, раскладку, гарантию и дефекты",
+        "Запустить Minecraft с Sodium: проверить FPS, стабильность и шум"
+      ],
+      "minecraft": "Подходит для Minecraft без шейдеров при двухканальной RAM. Конкретный FPS не измерен; 500+ не гарантируются.",
+      "compatibility": "DDR4 SO-DIMM подходит по типу; частота и занятость слотов требуют проверки. SSD — только если совместимый M.2 NVMe.",
+      "sources": [
+        {
+          "title": "Intel — i5-1145G7",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/208660/intel-core-i51145g7-processor-8m-cache-up-to-4-40-ghz-with-ipu/specifications.html"
+        },
+        {
+          "title": "HP — страница модели",
+          "url": "https://support.hp.com/us-en/product/product-specs/hp-elitebook-830-g8-notebook-pc/38216726"
+        },
+        {
+          "title": "Notebookcheck — обзор другой конфигурации",
+          "url": "https://www.notebookcheck.net/HP-EliteBook-830-G8-business-laptop-in-review-The-1-000-nit-SureView-panel-remains-problematic.556908.0.html"
+        },
+        {
+          "title": "Конфигурация и спецификации HP",
+          "url": "https://www.newegg.com/hp-13-3-intel-core-i5-1145g7-intel-iris-xe-graphics-16gb-memory-256gb-ssd/p/2WC-0001-02KM0"
+        }
+      ]
     },
     {
       "id": "87689516",
-      "name": "ThinkPad L14 Gen 2 AMD · уточнить цену",
+      "name": "ThinkPad L14 Gen 2 AMD",
       "price": 220,
       "cpu": "Ryzen 5 PRO 5650U",
       "ram": "20 ГБ",
       "ssd": "128 ГБ (уточнить)",
-      "score": 89,
-      "note": "Предварительная оценка. В индексе поиска от 6–7 декабря указан вариант за 220 €, но более старая версия того же объявления показывает 290 € с SSD 512 ГБ. Прямое открытие не удалось; наличие, цена и SSD не подтверждены. Продавец заявлял IPS и около 4 часов от батареи. Цель торга 200 €.",
+      "score": 85,
+      "note": "Потенциально лучший по процессору и апгрейду. Покупка интересна ближе к 200 €. Цена 220 € и SSD взяты из индекса; старая запись показывала 290 € и 512 ГБ. Не считать актуальным до подтверждения.",
       "url": "https://www.skelbiu.lt/skelbimai/l14-gen2-amd-5650u-t14-20ram-87689516.html",
       "checkedAt": "2026-12-07 — проверен индекс, не наличие",
-      "modelImage": "https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8NzMzNTN8aW1hZ2UvcG5nfGhjMi9oOGMvMTE2MjQ3MDcyMjc2NzgucG5nfDZiZDE1NGMwNjExNTQxMjhiMWI0ZTY3OWZlYjI0OWRmZWJiN2FmMjY0MGUwYTg5ZDI2ZTFhZTIyMTE2Y2U3ZWU/bWFzdGVyfH.png",
-      "modelImageSource": "https://www.lenovo.com/ie/en/p/laptops/thinkpad/thinkpadl/l14-amd-g2/20x5007huk",
-      "modelImageCredit": "Lenovo"
+      "photoStatus": "Нет доступного разрешённого фото лота Skelbiu",
+      "status": "Наличие не подтверждено",
+      "confidence": "Низкая: доступен только поисковый индекс",
+      "charger": "Наличие зарядки не подтверждено",
+      "screen": "14″; IPS заявлен ранее, точная матрица неизвестна",
+      "battery": "45 Вт·ч с завода; ранее заявлялось около 4 ч, не проверено",
+      "gpu": "AMD Radeon Vega 7",
+      "ramType": "DDR4-3200 SO-DIMM",
+      "targetPrice": 200,
+      "metrics": {
+        "Скорость": 86,
+        "Minecraft": 77,
+        "Корпус": 76,
+        "Апгрейд": 95
+      },
+      "modelSpecs": {
+        "Поколение": "2021 · Zen 3",
+        "CPU": "6 ядер / 12 потоков, 2,3–4,2 ГГц",
+        "Кэш L3": "16 МБ",
+        "Графика": "Radeon Vega 7, общая системная память",
+        "ОЗУ": "2 слота SO-DIMM; до 64 ГБ DDR4-3200",
+        "SSD": "Один M.2 NVMe 2242 или 2280",
+        "Экран": "14″; TN HD 220 нит либо FHD IPS 250/300/400 нит",
+        "Цветопередача": "45% NTSC у обычных IPS; 72% NTSC у 400-нитной версии",
+        "Батарея": "45 Вт·ч номинально",
+        "Зарядка": "USB-C PD 45/65 Вт (наличие неизвестно)",
+        "Порты": "2 USB-C, 2 USB-A, HDMI 2.0, RJ-45, microSD",
+        "Корпус": "PC-ABS, бизнес-класс",
+        "Охлаждение": "Активное; обзор модели отмечает умеренный шум и нагрев"
+      },
+      "pros": [
+        "6 ядер Zen 3 — хороший запас для многозадачности",
+        "Два сменных слота DDR4",
+        "Удобная клавиатура и набор портов",
+        "Вариант с яркой 400-нитной IPS существует"
+      ],
+      "cons": [
+        "220 € выше целевого бюджета",
+        "Цена и SSD противоречат старым данным индекса",
+        "20 ГБ могут означать несимметричную конфигурацию RAM",
+        "Пластиковый корпус, реальное состояние вентилятора неизвестно"
+      ],
+      "checks": [
+        "Уточнить актуальную цену и объём SSD (128 или 512 ГБ)",
+        "Проверить обе планки RAM и их частоту",
+        "Уточнить код матрицы, износ аккумулятора и зарядку",
+        "Проверить шум, температуры и FPS в Minecraft"
+      ],
+      "minecraft": "Vega 7 подходит для Minecraft с Sodium без шейдеров; память и лимиты питания влияют на FPS. Реальных измерений экземпляра нет.",
+      "compatibility": "Имеющаяся DDR4 SO-DIMM подходит по типу. При 20 ГБ оба слота могут быть заняты. SSD должен быть M.2 NVMe совместимой длины.",
+      "sources": [
+        {
+          "title": "Lenovo PSREF — спецификации модели",
+          "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_L14_Gen_2_AMD/ThinkPad_L14_Gen_2_AMD_Spec.html"
+        },
+        {
+          "title": "AMD — Ryzen 5 PRO 5650U",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-5-pro-5650u.html"
+        },
+        {
+          "title": "Notebookcheck — тест L14 Gen 2 AMD",
+          "url": "https://www.notebookcheck.net/Lenovo-ThinkPad-L14-Gen-2-AMD-laptop-review-Upgradeability-meets-AMD-Ryzen-5000.552960.0.html"
+        }
+      ]
     }
   ]
 }
