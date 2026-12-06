@@ -61,13 +61,22 @@ def make_message(item, old):
     esc = lambda value: html.escape(str(value), quote=False)
     specs = " · ".join(str(item[k]) for k in ("cpu", "gpu", "ram", "ssd") if item.get(k))
     change = f"Было: {old:g} € → стало: {p:g} €" if old is not None else f"Цена: {p:g} €"
-    note = str(item.get("note", ""))[:430]
+    note = str(item.get("note", ""))[:270]
     parts = [f"<b>{title}</b>", "", f"<b>{esc(str(item.get('name', 'Ноутбук'))[:120])}</b>",
              f"<b>{esc(change)}</b> · {item['score']:g}/100",
              esc(specs[:200])]
     target = item.get("targetPrice")
     if type(target) in (int, float) and 0 < target <= 250:
         parts.append(f"Цель торга: <b>{target:g} €</b>")
+    tests = item.get("minecraftTests")
+    if isinstance(tests, list):
+        fps = next((t.get("averageFps") for t in tests if isinstance(t, dict) and type(t.get("averageFps")) in (int, float) and 0 < t["averageFps"] < 10000 and isinstance(t.get("url"), str) and t["url"].startswith("https://")), None)
+    else:
+        fps = None
+    parts.append(f"Minecraft: {fps:g} FPS (опубликованный тест; детали в каталоге)" if fps is not None else "Minecraft: сопоставимый замер не найден")
+    editing = item.get("editing")
+    if isinstance(editing, dict) and isinstance(editing.get("summary"), str):
+        parts.append("Монтаж: " + esc(editing["summary"][:145]))
     if note:
         parts.extend(["", "<b>Вердикт ИИ</b>", esc(note)])
     parts.extend(["", "Оценка предварительная. Проверьте наличие и состояние."])
