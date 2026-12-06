@@ -1,0 +1,40 @@
+name: Laptop Hunter — adult notifications
+on:
+  workflow_dispatch:
+    inputs:
+      welcome:
+        description: Send a setup message to the adult owner
+        type: boolean
+        default: false
+  schedule:
+    - cron: '20 6,12,18 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: laptop-hunter-notifications
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send notifications
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADULT_CHAT_ID: ${{ secrets.TELEGRAM_ADULT_CHAT_ID }}
+          WELCOME: ${{ inputs.welcome }}
+        run: |
+          if [ "$WELCOME" = "true" ]; then
+            python3 notify.py --welcome
+          else
+            python3 notify.py
+          fi
+      - name: Persist delivery history
+        if: always()
+        run: |
+          if [ -f notification-state.json ]; then
+            git config user.name "Laptop Hunter"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add notification-state.json
+            git diff --cached --quiet || (git commit -m "Update notification history" && git push)
+          fi
